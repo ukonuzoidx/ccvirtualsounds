@@ -1,0 +1,419 @@
+/* ============ RESET & BASE ============ */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+  color: #fff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+/* ============ HEADER ============ */
+.header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #f59e0b, #ef4444, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+/* ============ TABS ============ */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.tab {
+  padding: 10px 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.05);
+  color: rgba(255,255,255,0.5);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab:hover {
+  background: rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.8);
+}
+
+.tab.active {
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  border-color: rgba(255,255,255,0.25);
+  box-shadow: 0 0 20px rgba(255,255,255,0.05);
+}
+
+/* ============ PANELS ============ */
+.panel {
+  background: linear-gradient(to top, #111827, #1f2937);
+  border-radius: 24px;
+  border: 1px solid rgba(255,255,255,0.08);
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.panel.hidden {
+  display: none;
+}
+
+.panel-subtitle {
+  text-align: center;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.85rem;
+  margin-bottom: 20px;
+}
+
+/* ============ PIANO ============ */
+#piano-panel {
+  padding: 20px 16px 28px;
+}
+
+.sound-selector {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sound-btn {
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255,255,255,0.05);
+  color: rgba(255,255,255,0.5);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.sound-btn:hover {
+  background: rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.8);
+}
+
+.sound-btn.active {
+  color: #fff;
+  background: var(--accent);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.piano-info {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.piano-info span {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.35);
+  font-family: monospace;
+}
+
+/* Keyboard */
+.keyboard-wrapper {
+  position: relative;
+  width: 100%;
+  user-select: none;
+}
+
+.octave-markers {
+  position: relative;
+  height: 16px;
+}
+
+.octave-marker {
+  position: absolute;
+  font-size: 9px;
+  color: rgba(255,255,255,0.3);
+  font-family: monospace;
+}
+
+.white-keys {
+  display: flex;
+  position: relative;
+}
+
+.white-key {
+  flex: 1;
+  height: 140px;
+  border: 1px solid rgba(200,200,200,0.7);
+  border-radius: 0 0 5px 5px;
+  background: linear-gradient(to bottom, #fff, #f3f4f6);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 6px;
+  transition: background 0.06s;
+  position: relative;
+}
+
+.white-key:hover {
+  background: linear-gradient(to bottom, #f3f4f6, #e5e7eb);
+}
+
+.white-key.active {
+  background: linear-gradient(to bottom, var(--active-light), var(--active-dark));
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.white-key.middle-c {
+  background: linear-gradient(to bottom, #fafafa, #fff);
+}
+
+.white-key .key-label {
+  font-size: 7px;
+  color: #ccc;
+  font-family: monospace;
+  text-transform: uppercase;
+}
+
+.black-keys {
+  position: absolute;
+  top: 16px;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+.black-key {
+  position: absolute;
+  height: 82px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(to bottom, #1f2937, #374151);
+  cursor: pointer;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 4px;
+  transition: background 0.06s;
+  z-index: 10;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.4);
+}
+
+.black-key:hover {
+  background: linear-gradient(to bottom, #374151, #4b5563);
+}
+
+.black-key.active {
+  background: linear-gradient(to bottom, var(--active-light), var(--active-dark));
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.black-key .key-label {
+  font-size: 6px;
+  color: #6b7280;
+  font-family: monospace;
+  text-transform: uppercase;
+}
+
+/* ============ DRUMS ============ */
+#drums-panel {
+  padding: 28px 24px 32px;
+}
+
+#drums-panel > .panel-subtitle {
+  margin-top: 0;
+}
+
+.drum-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+.drum-pad {
+  aspect-ratio: 1;
+  border-radius: 16px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: all 0.075s;
+  user-select: none;
+}
+
+.drum-pad:hover {
+  transform: scale(1.02);
+  filter: brightness(1.1);
+}
+
+.drum-pad.active {
+  transform: scale(0.95);
+  filter: brightness(1.25);
+  border-color: rgba(255,255,255,0.4);
+}
+
+.drum-pad .pad-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+
+.drum-pad .pad-key {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.6);
+  font-family: monospace;
+  text-transform: uppercase;
+  background: rgba(0,0,0,0.2);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* ============ GUITAR ============ */
+#guitar-panel {
+  padding: 28px 24px 32px;
+}
+
+.guitar-body {
+  position: relative;
+  max-width: 640px;
+  margin: 0 auto 24px;
+  height: 130px;
+  background: linear-gradient(to bottom, rgba(120, 53, 15, 0.5), rgba(120, 53, 15, 0.35));
+  border-radius: 16px;
+  border: 1px solid rgba(180, 120, 50, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.guitar-string {
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  background: rgba(180, 120, 50, 0.4);
+  transition: all 0.1s;
+}
+
+.guitar-string.vibrating {
+  background: #fbbf24;
+  box-shadow: 0 0 6px rgba(217, 176, 78, 0.6);
+  height: 2px;
+}
+
+.sound-hole {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1c1917, #000);
+  border: 2px solid rgba(180, 120, 50, 0.35);
+}
+
+.chord-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.chord-btn {
+  width: 76px;
+  height: 76px;
+  border-radius: 16px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: all 0.1s;
+  user-select: none;
+}
+
+.chord-btn:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+}
+
+.chord-btn.active {
+  transform: scale(0.95);
+  filter: brightness(1.25);
+  border-color: rgba(255,255,255,0.4);
+}
+
+.chord-btn .chord-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+
+.chord-btn .chord-key {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.6);
+  font-family: monospace;
+  text-transform: uppercase;
+  background: rgba(0,0,0,0.2);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* ============ FOOTER ============ */
+.footer {
+  text-align: center;
+  margin-top: 24px;
+  padding: 16px;
+  color: rgba(255,255,255,0.3);
+  font-size: 0.75rem;
+}
+
+.footer strong {
+  color: rgba(255,255,255,0.5);
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 640px) {
+  .header h1 { font-size: 1.6rem; }
+  .white-key { height: 110px; }
+  .black-key { height: 65px; }
+  .piano-info { gap: 8px; }
+  .piano-info span { font-size: 0.6rem; }
+  .drum-grid { max-width: 300px; gap: 8px; }
+  .chord-btn { width: 64px; height: 64px; }
+}

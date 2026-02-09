@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coding Camp Virtual Sounds</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <h1>Coding Camp Virtual Sounds</h1>
+      <p class="subtitle">Play instruments with your keyboard or mouse</p>
+    </header>
+
+    <!-- Instrument tabs -->
+    <nav class="tabs">
+      <button class="tab active" data-instrument="piano">Piano</button>
+      <button class="tab" data-instrument="drums">Drums</button>
+      <button class="tab" data-instrument="guitar">Guitar</button>
+    </nav>
+
+    <!-- ============ PIANO ============ -->
+    <section id="piano-panel" class="panel">
+      <!-- Sound selector -->
+      <div class="sound-selector">
+        <button class="sound-btn active" data-sound="rhodes" style="--accent: #f59e0b">Rhodes</button>
+        <button class="sound-btn" data-sound="piano" style="--accent: #6366f1">Grand Piano</button>
+        <button class="sound-btn" data-sound="synth" style="--accent: #06b6d4">Synth</button>
+        <button class="sound-btn" data-sound="organ" style="--accent: #ef4444">Organ</button>
+      </div>
+
+      <div class="piano-info">
+        <span>5 octaves</span>
+        <span>Number row = C2</span>
+        <span>QWERTY = C3</span>
+        <span>ASDF = C4</span>
+        <span>ZXCV = C5</span>
+      </div>
+
+      <!-- Piano keyboard -->
+      <div class="keyboard-wrapper">
+        <div class="octave-markers" id="octave-markers"></div>
+        <div class="white-keys" id="white-keys"></div>
+        <div class="black-keys" id="black-keys"></div>
+      </div>
+    </section>
+
+    <!-- ============ DRUMS ============ -->
+    <section id="drums-panel" class="panel hidden">
+      <p class="panel-subtitle">Tap the pads or use keyboard keys to play</p>
+      <div class="drum-grid" id="drum-grid"></div>
+    </section>
+
+    <!-- ============ GUITAR ============ -->
+    <section id="guitar-panel" class="panel hidden">
+      <p class="panel-subtitle">Strum the chords below or press the keyboard keys</p>
+
+      <!-- Guitar body -->
+      <div class="guitar-body">
+        <div class="guitar-string" id="g-string-0"></div>
+        <div class="guitar-string" id="g-string-1"></div>
+        <div class="guitar-string" id="g-string-2"></div>
+        <div class="guitar-string" id="g-string-3"></div>
+        <div class="guitar-string" id="g-string-4"></div>
+        <div class="guitar-string" id="g-string-5"></div>
+        <div class="sound-hole"></div>
+      </div>
+
+      <!-- Chord buttons -->
+      <div class="chord-grid" id="chord-grid"></div>
+    </section>
+
+    <footer class="footer">
+      <p>All sounds generated in real-time using the <strong>Web Audio API</strong> &mdash; no audio files needed.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
